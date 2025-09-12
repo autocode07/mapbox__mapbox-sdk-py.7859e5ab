@@ -13,9 +13,18 @@ class Service:
     """Base service class"""
 
     def get_session(self, token=None, env=None):
-        access_token = token or (env or os.environ).get('MapboxAccessToken')
+        """TODO: Implement this function"""
         session = requests.Session()
-        session.params.update(access_token=access_token)
+    
+        if token:
+            # Mapbox API uses access_token as a query parameter
+            session.params = {'access_token': token}
+    
+        # Set a user agent to identify the client
+        session.headers.update({
+            'User-Agent': f'mapbox-python/{__version__}'
+        })
+    
         return session
 
 
@@ -23,9 +32,11 @@ class Geocoder(Service):
     """A very simple Geocoding API proxy"""
 
     def __init__(self, name='mapbox.places', access_token=None):
+        """TODO: Implement this function"""
         self.name = name
-        self.baseuri = 'https://api.mapbox.com/v4/geocode'
-        self.session = self.get_session(access_token)
+        self.access_token = access_token
+        self.baseuri = 'https://api.mapbox.com/geocoding/v5'
+        self.session = self.get_session(token=access_token)
 
     def forward(self, address, params=None):
         """A forward geocoding request
