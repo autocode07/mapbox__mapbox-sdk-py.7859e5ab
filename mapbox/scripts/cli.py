@@ -15,8 +15,23 @@ import mapbox
 
 
 def configure_logging(verbosity):
-    log_level = max(10, 30 - 10*verbosity)
-    logging.basicConfig(stream=sys.stderr, level=log_level)
+    """TODO: Implement this function"""
+    # Map verbosity levels to logging levels
+    if verbosity >= 2:
+        log_level = logging.DEBUG
+    elif verbosity == 1:
+        log_level = logging.INFO
+    elif verbosity == 0:
+        log_level = logging.WARNING
+    else:  # verbosity < 0 (quiet mode)
+        log_level = logging.ERROR
+    
+    # Configure the root logger
+    logging.basicConfig(
+        level=log_level,
+        format='%(levelname)s: %(message)s',
+        stream=sys.stderr
+    )
 
 
 @with_plugins(ep for ep in list(iter_entry_points('mapbox.mapbox_commands')))
