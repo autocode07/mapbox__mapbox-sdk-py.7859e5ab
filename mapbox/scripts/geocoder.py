@@ -8,7 +8,8 @@ import mapbox
 from mapbox.compat import map
 
 
-class MapboxException(click.ClickException):
+class MapboxException(Exception):
+    """Custom exception class for Mapbox-related errors."""
     pass
 
 
@@ -61,15 +62,15 @@ def geocode(ctx, query, forward):
     geocoder = mapbox.Geocoder(access_token=access_token)
 
     if forward:
-        for q in iter_query(query):
-            resp = geocoder.forward(q)
+        for coords in map(coords_from_query, iter_query(query)):
+            resp = geocoder.reverse(*coords)
             if resp.status_code == 200:
                 click.echo(resp.text)
             else:
                 raise MapboxException(resp.text.strip())
     else:
-        for coords in map(coords_from_query, iter_query(query)):
-            resp = geocoder.reverse(*coords)
+        for q in iter_query(query):
+            resp = geocoder.forward(q)
             if resp.status_code == 200:
                 click.echo(resp.text)
             else:
