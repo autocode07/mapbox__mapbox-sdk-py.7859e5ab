@@ -8,7 +8,8 @@ import mapbox
 from mapbox.compat import map
 
 
-class MapboxException(click.ClickException):
+class MapboxException(Exception):
+    """Custom exception class for Mapbox-related errors."""
     pass
 
 
