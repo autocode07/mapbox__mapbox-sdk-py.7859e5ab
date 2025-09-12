@@ -13,9 +13,18 @@ class Service:
     """Base service class"""
 
     def get_session(self, token=None, env=None):
-        access_token = token or (env or os.environ).get('MapboxAccessToken')
+        """TODO: Implement this function"""
         session = requests.Session()
-        session.params.update(access_token=access_token)
+    
+        if token:
+            # Mapbox API uses access_token as a query parameter
+            session.params = {'access_token': token}
+    
+        # Set a user agent to identify the client
+        session.headers.update({
+            'User-Agent': f'mapbox-python/{__version__}'
+        })
+    
         return session
 
 
