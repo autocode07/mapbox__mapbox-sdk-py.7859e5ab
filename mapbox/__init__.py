@@ -22,10 +22,9 @@ class Service:
 class Geocoder(Service):
     """A very simple Geocoding API proxy"""
 
-    def __init__(self, name='mapbox.places', access_token=None):
+    def __init__(self, name, access_token):
         self.name = name
-        self.baseuri = 'https://api.mapbox.com/v4/geocode'
-        self.session = self.get_session(access_token)
+        self.access_token = access_token
 
     def forward(self, address, params=None):
         """A forward geocoding request
