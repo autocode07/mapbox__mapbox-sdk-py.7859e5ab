@@ -24,12 +24,12 @@ def iter_query(query):
 
 def coords_from_query(query):
     """Transform a query line into a (lng, lat) pair of coordinates."""
+    """TODO: Implement this function"""
     try:
-        coords = json.loads(query)
-    except ValueError:
-        vals = re.split(r"\,*\s*", query.strip())
-        coords = [float(v) for v in vals]
-    return tuple(coords[:2])
+        coords = json.loads(query.strip())
+        return tuple(coords)
+    except (json.JSONDecodeError, ValueError, TypeError):
+        raise MapboxException(f"Invalid coordinate format: {query}")
 
 
 @click.command(short_help="Geocode an address or coordinates.")
