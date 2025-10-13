@@ -13,9 +13,20 @@ class Service:
     """Base service class"""
 
     def get_session(self, token=None, env=None):
-        access_token = token or (env or os.environ).get('MapboxAccessToken')
+        """TODO: Implement this function"""
         session = requests.Session()
-        session.params.update(access_token=access_token)
+    
+        # Get token from parameter, environment variable, or default env var
+        if token is None:
+            if env is not None:
+                token = os.environ.get(env)
+            else:
+                token = os.environ.get('MAPBOX_ACCESS_TOKEN')
+    
+        # Add access token to all requests as a parameter
+        if token:
+            session.params = {'access_token': token}
+    
         return session
 
 
