@@ -31,9 +31,14 @@ class Geocoder(Service):
         """A forward geocoding request
 
         See: https://www.mapbox.com/developers/api/geocoding/#forward"""
-        uri = URITemplate('%s/{dataset}/{query}.json' % self.baseuri).expand(
-            dataset=self.name, query=address)
-        return self.session.get(uri, params=params)
+        if params is None:
+            params = {}
+    
+        # Construct the geocoding endpoint URL
+        endpoint = f"geocoding/v5/mapbox.places/{address}.json"
+    
+        # Make the API request using the class's request method
+        return self._request('GET', endpoint, params=params)
 
     def reverse(self, lon, lat, params=None):
         """A reverse geocoding request
