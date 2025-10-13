@@ -15,11 +15,28 @@ class MapboxException(click.ClickException):
 def iter_query(query):
     """Accept a filename, stream, or string.
     Returns an iterator over lines of the query."""
-    try:
-        itr = click.open_file(query).readlines()
-    except IOError:
-        itr = [query]
-    return itr
+    import sys
+    
+    if query == '-':
+        # Read from stdin
+        for line in sys.stdin:
+            line = line.strip()
+            if line:
+                yield line
+    else:
+        # Try to open as file, if that fails treat as string
+        try:
+            with open(query, 'r') as f:
+                for line in f:
+                    line = line.strip()
+                    if line:
+                        yield line
+        except (IOError, OSError):
+            # Treat as string
+            for line in query.splitlines():
+                line = line.strip()
+                if line:
+                    yield line
 
 
 def coords_from_query(query):
