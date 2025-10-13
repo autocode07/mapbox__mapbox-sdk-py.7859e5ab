@@ -24,12 +24,18 @@ def iter_query(query):
 
 def coords_from_query(query):
     """Transform a query line into a (lng, lat) pair of coordinates."""
-    try:
-        coords = json.loads(query)
-    except ValueError:
-        vals = re.split(r"\,*\s*", query.strip())
-        coords = [float(v) for v in vals]
-    return tuple(coords[:2])
+    """TODO: Implement this function"""
+    import re
+    
+    # Extract all numeric values (including negative numbers and decimals)
+    numbers = re.findall(r'-?\d+\.?\d*', query)
+    
+    if len(numbers) >= 2:
+        lng = float(numbers[0])
+        lat = float(numbers[1])
+        return (lng, lat)
+    else:
+        raise ValueError("Query must contain at least two numeric values for longitude and latitude")
 
 
 @click.command(short_help="Geocode an address or coordinates.")
