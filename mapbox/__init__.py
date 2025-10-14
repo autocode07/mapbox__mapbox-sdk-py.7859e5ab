@@ -39,6 +39,7 @@ class Geocoder(Service):
         """A reverse geocoding request
 
         See: https://www.mapbox.com/developers/api/geocoding/#reverse"""
-        uri = URITemplate(self.baseuri + '/{dataset}/{lon},{lat}.json').expand(
-            dataset=self.name, lon=str(lon), lat=str(lat))
+        query = f"{lon},{lat}"
+        uri = URITemplate('%s/{dataset}/{query}.json' % self.baseuri).expand(
+            dataset=self.name, query=query)
         return self.session.get(uri, params=params)

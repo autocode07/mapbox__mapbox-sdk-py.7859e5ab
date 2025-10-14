@@ -15,8 +15,13 @@ import mapbox
 
 
 def configure_logging(verbosity):
-    log_level = max(10, 30 - 10*verbosity)
-    logging.basicConfig(stream=sys.stderr, level=log_level)
+    """TODO: Implement this function"""
+    log_level = max(10, 30 - 10 * verbosity)
+    logging.basicConfig(
+        level=log_level,
+        format='%(levelname)s:%(name)s:%(message)s',
+        stream=sys.stderr
+    )
 
 
 @with_plugins(ep for ep in list(iter_entry_points('mapbox.mapbox_commands')))
